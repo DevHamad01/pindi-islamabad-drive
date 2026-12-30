@@ -1,0 +1,8 @@
+[{"n":"g_mehran","id":"p1","v":"mehran","hour":10.5,"yaw":-0.7,"pit":0.12,"wait":7000},
+{"n":"g_bolan","id":"p1","v":"bolan","hour":10.5,"yaw":3.8,"pit":0.12},
+{"n":"g_corolla","id":"p1","v":"corolla","hour":10.5,"yaw":3.7,"pit":0.1},
+{"n":"g_prado","id":"p10","v":"prado","hour":10.5,"yaw":3.8,"pit":0.1},
+{"n":"g_civic","id":"p7","v":"civic","hour":17,"yaw":3.8,"pit":0.1},
+{"n":"g_cg","id":"p1","v":"cg125","hour":10.5,"yaw":-0.9,"pit":0.08},
+{"n":"g_cd","id":"p1","v":"cd70","hour":10.5,"yaw":3.8,"pit":0.08},
+{"n":"g_rick","id":"p1","v":"rickshaw","hour":10.5,"yaw":3.8,"pit":0.08}]

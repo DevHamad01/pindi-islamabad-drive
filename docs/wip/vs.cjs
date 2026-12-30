@@ -1,0 +1,1 @@
+const s=require('sharp');const [o,...f]=process.argv.slice(2);(async()=>{const c=await Promise.all(f.map(async(n,i)=>({input:await s('docs/wip/v/'+n+'.jpg').resize(960,900).toBuffer(),left:(i%2)*960,top:(i>>1)*900})));await s({create:{width:1920,height:900*Math.ceil(f.length/2),channels:3,background:'#000'}}).composite(c).jpeg({quality:88}).toFile('docs/wip/'+o)})()

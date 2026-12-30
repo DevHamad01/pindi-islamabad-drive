@@ -1,0 +1,13 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
+    at eval (eval at evaluate (:377:30), <anonymous>:1:161)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at E:\Dummy\Game\tools\test\drive.mjs:5:9 {
+  log: []
+}
+
+Node.js v26.14.0

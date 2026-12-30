@@ -1,0 +1,3 @@
+const S=(n,id,x,z,hx,hz,h,d,ex={})=>({n,id,v:null,hour:11,wait:6000,js:`const g=window.__g;const y=g.w.h.at(${x},${z});g.set({fly:[${x}+${hx}*${d},y+${h},${z}+${hz}*${d},${x},y,${z}]});`,...ex});
+const L=[S('faiz-air','p6',3278,-1383,.7,.7,120,170),S('faiz-low','p6',3278,-1383,.8,-.5,14,70),S('zero-air','p7',1430,-4917,.7,.7,120,170),S('zero-low','p7',1430,-4917,-.6,.7,12,70),S('raja-air','p1',579,4300,.5,.8,60,80),S('sadd-air','p2',115,6055,.6,.7,60,80),S('comm-air','p5',1925,1384,.6,.7,60,80),S('jinnah-air','p9',648,-7908,.6,.7,60,80)];
+require('fs').writeFileSync('tools/test/roads.json',JSON.stringify(L));

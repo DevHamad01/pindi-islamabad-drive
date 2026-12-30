@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import { buildVehicle, vehicleMaterials, cockpit, loadReal } from '/src/vehicles.ts';
+import '/node_modules/@fontsource/overpass/800.css'; import '/node_modules/@fontsource/overpass/900.css';
+await Promise.all(['800 20px Overpass','900 20px Overpass'].map(f=>document.fonts.load(f)));
+await loadReal('/');
+const TM=1; const r=new THREE.WebGLRenderer({canvas:document.querySelector('#c'),antialias:true}); r.setSize(innerWidth,innerHeight); r.toneMapping=THREE.AgXToneMapping; r.toneMappingExposure=1.15; r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFShadowMap;
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.05,400);
+const es=new THREE.Scene(); es.add(new THREE.Mesh(new THREE.SphereGeometry(100,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 d; float h(float x){return fract(sin(floor(x))*43758.5);} void main(){vec3 v=normalize(d); vec3 c=v.y>0.?mix(vec3(.72,.8,.88),vec3(.18,.36,.68),pow(v.y,.55)):vec3(.2,.19,.18); float a=atan(v.x,v.z)*7.; float b=.08+.22*h(a+20.); if(v.y>-.02&&v.y<b) c=vec3(.42,.36,.3)*(.6+.6*h(a+3.)); c+=vec3(1.,.9,.7)*12.*pow(max(dot(v,normalize(vec3(.5,.75,-.45))),0.),900.); gl_FragColor=vec4(c,1.);}`})));
+const env=new THREE.PMREMGenerator(r).fromScene(es,0,.1,300).texture; scene.environment=env; scene.background=new THREE.Color(.55,.62,.7);
+const sun=new THREE.DirectionalLight(0xfff0d8,3); sun.position.set(6,9,-5.4); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9}); sun.shadow.bias=-.0006; sun.shadow.normalBias=.02; scene.add(sun,new THREE.HemisphereLight(0xcfe0ff,0x6a6050,.35));
+const gr=new THREE.Mesh(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x4a4947,roughness:.95})); gr.receiveShadow=true; scene.add(gr);
+const night={value:0}, G=new Map(), Ms=new Map(); let group=new THREE.Group(); scene.add(group);
+const geo=id=>{if(!G.has(id))G.set(id,buildVehicle(id));return G.get(id)}, mat=(id,hi)=>{const k=id+hi;if(!Ms.has(k))Ms.set(k,vehicleMaterials(id,night,hi));return Ms.get(k)};
+// items: [{id,x,z,yaw,col,lod,hi,ind,rev,plate,dirt,brake,lights,steer}]
+window.show=(items,c,o={})=>{ const t0=performance.now(); group.removeFromParent(); group=new THREE.Group(); scene.add(group); night.value=o.night??0; const n=night.value; sun.intensity=n?.15:3; scene.environmentIntensity=n?.12:1; scene.background.setRGB(...(n?[.01,.013,.025]:[.55,.62,.7])); const info={};
+ for(const i of items){ const g=geo(i.id), l=(i.lod??0)===0&&g.hero?'hero':['near','mid','far'][i.lod??0], m=mat(i.id,!!i.hi); info[i.id]=g.tris; for(const p of ['opaque','glass']){ let ge=g[l][p]; if(!ge)continue; ge=ge.clone(); const A=(k,v)=>ge.setAttribute(k,new THREE.InstancedBufferAttribute(new Float32Array(v),v.length)); const co=new THREE.Color(i.col??0xeceae4); A('iCol',[co.r,co.g,co.b]); A('iDyn',[i.spin??.4,i.steer??0,i.brake??0,i.lights??(n?1:0)]); A('iDyn2',[i.ind??0,i.rev??0,i.plate??0,i.dirt??.35]); const me=new THREE.InstancedMesh(ge,p==='glass'?m.glass:l==='far'?m.far:m.opaque,1); me.setMatrixAt(0,new THREE.Matrix4().makeRotationY(i.yaw??0).setPosition(i.x??0,0,i.z??0)); me.castShadow=p==='opaque'; me.receiveShadow=p==='opaque'; me.frustumCulled=false; group.add(me);} }
+ if(o.cockpit){ const k=cockpit(o.cockpit,o.paint??0xeceae4); k.position.set(0,1.2,0); k.userData.update?.(o.speed??40,.4,o.steer??0); group.add(k); }
+ cam.fov=o.fov??35; cam.position.set(...c.slice(0,3)); cam.lookAt(...c.slice(3,6)); cam.updateProjectionMatrix(); r.render(scene,cam); r.render(scene,cam); return JSON.stringify({ms:performance.now()-t0|0,info}); };
+window.ready=1;
+</script>

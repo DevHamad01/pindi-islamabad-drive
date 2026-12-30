@@ -1,0 +1,1 @@
+import s from 'sharp';const d='tools/trees/shots/';const f=['row','rowmid','rowfar'];const t=await Promise.all(f.map(n=>s(d+n+'.png').extract({left:0,top:150,width:1280,height:330}).toBuffer()));await s({create:{width:1280,height:990,channels:3,background:'#000'}}).composite(t.map((input,i)=>({input,left:0,top:i*330}))).png().toFile(d+'rows.png')

@@ -1,0 +1,11 @@
+// usage: node shot.mjs outDir scenes.json   scene: {n,x|id,v,hour,yaw,pit,cam,wait,keys,js}
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const [out, sf] = process.argv.slice(2), sc = JSON.parse(fs.readFileSync(sf, 'utf8')); fs.mkdirSync(out, { recursive: true });
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1440, height: 810 } });
+p.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log(m.type(), m.text().slice(0, 700)); }); p.on('pageerror', e => console.log('PAGEERR', e.stack.slice(0, 600)));
+const t = Date.now(); await p.goto(process.env.URL ?? 'http://localhost:5190/'); await p.waitForFunction(() => window.__g || /Load nahi/.test(document.querySelector('#stat').textContent), null, { timeout: 60000 }); if (!await p.evaluate(() => !!window.__g)) { console.log('NOT READY', await p.textContent('#stat')); process.exit(1); } console.log('boot', Date.now() - t);
+if (sc[0]?.start) { await p.screenshot({ path: `${out}/start.png` }); sc.shift(); }
+for (const s of sc) { const t1 = Date.now(); await p.evaluate(async s => { const g = window.__g; if (s.hour != null) { g.sky.hour = s.hour; g.sky.speed = 0; } if (s.id || s.x != null) { const l = g.w.meta.landmarks.find(l => l.id === s.id); await g.goTo(l ? l.x : s.x, l ? l.z : s.z, l ? l.name : '', s.v ? g.TI[s.v] : null); } g.set({ camM: s.cam ?? 0, ...(s.yaw != null ? { yaw: s.yaw } : {}), ...(s.pit != null ? { pit: s.pit } : {}) }); if (s.js) await eval('(async()=>{' + s.js + '})()'); }, s);
+  for (const k of s.keys ?? []) await p.keyboard.down(k); await p.waitForTimeout(s.wait ?? 3500); await p.screenshot({ path: `${out}/${s.n}.png` }); for (const k of s.keys ?? []) await p.keyboard.up(k);
+  console.log(s.n, Date.now() - t1, await p.evaluate(() => { const g = window.__g, i = g.r.info.render; return JSON.stringify({ fps: document.querySelector('#fps').textContent, calls: i.calls, tri: i.triangles, ch: g.w.chunks.size, cars: g.tr.cars.length, peds: g.tr.peds.length, v: +g.pl.v.toFixed(1), st: document.querySelector('#street').textContent, x: g.pl.x | 0, z: g.pl.z | 0 }) + (window.__out ? ' ' + JSON.stringify(window.__out) : ''); })); }
+await b.close();

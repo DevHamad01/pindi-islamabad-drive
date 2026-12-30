@@ -1,0 +1,27 @@
+Sketchfab par free login karein, model kholein, "Download 3D Model" dabayein, format "GLB" chunein, aur file isi folder mein rakh dein. File ka naam badalna zaroori nahi.
+
+Pehle ye (Pakistan mein sab se zyada nazar aate hain):
+ 1. Toyota Corolla 2014      https://sketchfab.com/3d-models/36f95efb0585464cae43a25a3b3392e8
+ 2. Toyota Prado 2025        https://sketchfab.com/3d-models/d314ebc5f7b94f4fb1ee98a207b0ce34
+ 3. Toyota Hiace Ambulance   https://sketchfab.com/3d-models/1d90b6700bce4c6f9e4aa2a55729f999
+ 4. Suzuki Jimny 2018        https://sketchfab.com/3d-models/50b435c5d7a84abf8d7754cb92c96c4c
+ 5. Toyota Camry 2020        https://sketchfab.com/3d-models/236a5a6e2fa6420fbdf641f4800cd544
+ 6. Motor bike               https://sketchfab.com/3d-models/bccb323e159745d19db9716ce5c5c684
+ 7. Scooter                  https://sketchfab.com/3d-models/161d554be18745ed9e295fb03cbc11ce
+ 8. Land Cruiser 300 (NC)    https://sketchfab.com/3d-models/3dfcd7904cdb4e52afa3ce59fa59e1a5
+
+Phir ye:
+ 9. KTM 450 EXC              https://sketchfab.com/3d-models/d4a99a39c0ff48378ba47af8f8b74dea
+10. Cycle rickshaw           https://sketchfab.com/3d-models/d533072e0a564aafaa32fb1b55635fbb
+11. Wheel barrow (rehri)     https://sketchfab.com/3d-models/197c4fd5b54842b39df87f0335fca023
+12. GR Corolla 2023          https://sketchfab.com/3d-models/204283fa663d4ccea7f3bdfd1ba6680e
+13. Porsche (Blackbird)      https://sketchfab.com/3d-models/d8f8670ebacb40589d831cda232f48b3
+14. Subaru 360               https://sketchfab.com/3d-models/cea3eb4df8df4da3ae5bc43127eceb87
+15. Lexus LX700h (NC)        https://sketchfab.com/3d-models/1dd2df7c68e74ca3a3ea83fb6c4bd1a2
+16. Honda Monkey 125 (NC)    https://sketchfab.com/3d-models/fbfe8ea6ecd349c9a827541bccaf351b
+17. Bentley Continental (NC) https://sketchfab.com/3d-models/ffcac9aba75f4d66a09bf09228bfc0fd
+18. Aston Martin DB11 (NC)   https://sketchfab.com/3d-models/a727de77795a494f82a4f681605e8567
+19. Chevrolet Blazer (NC)    https://sketchfab.com/3d-models/419524234c7043679abbb9bf6eb0f869
+20. Dodge Charger (NC)       https://sketchfab.com/3d-models/aeb988a871004d6d8fdbf579dd55da2d
+
+(NC) = licence sirf ghair-tijarati (non-commercial) istemal ki ijazat deta hai. Game se paise kamane hain to inhein na daalein.

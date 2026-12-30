@@ -1,0 +1,6 @@
+// direction boards and round chowks nearest to some places
+const L=[['b1',1390,4102],['b2',1430,-4917],['b3',3278,-1383],['b4',115,6055],['b5',-25,-6413]];
+const o=L.map(([n,x,z])=>({n,x,z,v:null,hour:10,wait:6000,js:`const g=window.__g;const s=g.boards.sites.map(s=>[Math.hypot(s.x-(${x}),s.z-(${z})),s]).filter(q=>q[0]<420).sort((a,b)=>a[0]-b[0])[0];if(!s){window.__out=[g.boards.sites.length,'none'];return}const q=s[1];g.pl.teleport(q.x-q.dx*20+q.dz*(q.hw+1.5),q.z-q.dz*20-q.dx*(q.hw+1.5),Math.atan2(q.dx,q.dz));g.set({fly:[q.x-q.dx*24,q.y+2,q.z-q.dz*24,q.x,q.y+4.4,q.z]});window.__out=[g.boards.sites.length,q.t.flat().join('|')]`}));
+const R=(n,x,z,i)=>({n,x,z,v:null,hour:10,wait:6500,js:`const g=window.__g,w=g.w,G=w.graph;const c=[];for(const h of w.chunks.values()){const D=h.d;for(const r of D.round??[])c.push([r[0]+h.ox,r[1]+h.oz,r[2]])}c.sort((a,b)=>Math.hypot(a[0]-(${x}),a[1]-(${z}))-Math.hypot(b[0]-(${x}),b[1]-(${z})));const q=c[${i}];if(!q){window.__out=[c.length];return}const y=w.h.at(q[0],q[1]);g.set({fly:[q[0]+q[2]+13,y+3.2,q[1]+q[2]*.6+9,q[0],y+3.5,q[1]]});window.__out=[c.length,q.map(v=>v|0)]`});
+o.push(R('c1',587,4180,0),R('c2',-1098,-7600,0),R('c3',4335,-8500,0),R('c4',3250,14500,0),R('c5',3250,14500,1),R('c6',9951,12614,0));
+require('fs').writeFileSync('tools/test/board.json',JSON.stringify(o));

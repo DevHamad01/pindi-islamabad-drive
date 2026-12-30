@@ -1,0 +1,5 @@
+[{"n":"baz","id":"p1","v":null,"hour":12,"yaw":1.4,"pit":0.06,"wait":9000},
+{"n":"baz2","hour":12,"yaw":-1.7,"pit":0.05,"wait":2500},
+{"n":"cock","id":"p1","v":"corolla","hour":10,"cam":2,"pit":0.12,"yaw":1.45,"wait":5000},
+{"n":"even","id":"p1","v":"cd70","hour":17.5,"yaw":1.4,"pit":0.08,"wait":5000},
+{"n":"night","id":"p1","v":"corolla","hour":21,"yaw":1.4,"pit":0.1,"wait":5000}]

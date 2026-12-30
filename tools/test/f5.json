@@ -1,0 +1,6 @@
+[{"n":"h_swift","id":"p1","v":"swift","hour":10.5,"yaw":3.8,"pit":0.02,"wait":8000},
+{"n":"h_road","id":"p1","v":"cd70","hour":10.5,"yaw":0.1,"pit":0.1},
+{"n":"h_hilux","id":"p2","v":"hilux","hour":10.5,"yaw":3.9,"pit":0.05},
+{"n":"h_rick","id":"p1","v":"rickshaw","hour":10.5,"yaw":3.6,"pit":-0.04},
+{"n":"h_night","id":"p2","v":"civic","hour":21,"yaw":3.8,"pit":0.08},
+{"n":"h_fz","id":"p6","v":"mehran","hour":17,"yaw":0.6,"pit":0.12}]

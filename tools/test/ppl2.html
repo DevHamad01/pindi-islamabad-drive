@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#888}canvas{display:block}</style><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three'; import { People, VARIANTS, CLIPS } from '/src/people2.ts';
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight,false);r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.92;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFShadowMap;
+const s=new THREE.Scene();s.background=new THREE.Color(.6,.68,.75);const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.05,200);
+const sun=new THREE.DirectionalLight(0xfff0dc,3.4);sun.position.set(5,8,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;s.add(sun,new THREE.HemisphereLight(0xc4d6ff,0x8a7a62,1.5));
+const es=new THREE.Scene();es.background=new THREE.Color(.55,.63,.72);const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromScene(es).texture;s.environmentIntensity=.5;
+const g=new THREE.Mesh(new THREE.PlaneGeometry(60,60).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x77736b,roughness:.95}));g.receiveShadow=true;s.add(g);
+const P=new People(s,'/','people-new/');await P.ready;window.T={THREE,P,VARIANTS,CLIPS,s,cam,r,g,sun,shot(list,cp,ct,fov=40){cam.fov=fov;cam.updateProjectionMatrix();cam.position.set(...cp);cam.lookAt(...ct);P.begin(cam.position);for(const a of list){const V=VARIANTS[a.v],t=a.top??V.tops[a.c??0],b=a.bot??(V.bots==='same'?t:V.bots[a.c??0]);P.add(a.v,a.x??0,a.y??0,a.z??0,a.yaw??0,0,0,t,b,a.clip??'idle',a.t??0,a.sc??1)}P.end();r.render(s,cam);return r.info.render.triangles}};
+</script>

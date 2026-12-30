@@ -1,0 +1,4 @@
+import sharp from 'sharp'; import fs from 'fs'; import path from 'path';
+const R=path.resolve(import.meta.dirname,'raw/sys'),f=[];for(const k of ['clothes','hair','skins','eyebrows'])for(const d of fs.readdirSync(R+'/'+k)){const p=R+'/'+k+'/'+d;if(!fs.statSync(p).isDirectory())continue;const t=fs.readdirSync(p).filter(x=>x.endsWith('.thumb'))[0];if(t)f.push([p+'/'+t,d]);}
+const S=150,W=10,c=[];for(let i=0;i<f.length;i++){const b=await sharp(f[i][0]).resize(S,S).png().toBuffer();c.push({input:b,left:(i%W)*S,top:((i/W)|0)*(S+16)});c.push({input:Buffer.from(`<svg width="${S}" height="16"><text x="2" y="12" font-size="10">${f[i][1]}</text></svg>`),left:(i%W)*S,top:((i/W)|0)*(S+16)+S});}
+await sharp({create:{width:S*W,height:Math.ceil(f.length/W)*(S+16),channels:3,background:'#fff'}}).composite(c).png().toFile(process.argv[2]);

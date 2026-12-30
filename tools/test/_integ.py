@@ -1,0 +1,23 @@
+p='tools/people/rb.mjs';s=open(p,encoding='utf8').read()
+s=s.replace("['phone', 'm_cell_phone_talk_01', 'm_cell_phone_talk_01'","['phone', 'm_cell_phone_talk_01', 'f_cell_phone_textmessage'").replace("await import('./mh.mjs')","await import('./bones.mjs')")
+open(p,'w',encoding='utf8').write(s)
+m=open('tools/people/mh.mjs',encoding='utf8').read().split('\n')
+b=[l for l in m if l.startswith('export const BONES') or l.startswith('export const CHAINS') or l.startswith('export const BI ')]
+open('tools/people/bones.mjs','w',encoding='utf8').write('// Bones the game knows, in texture order\n'+'\n'.join(b)+'\n')
+m2=[l for l in m if l not in b];i=max(k for k,l in enumerate(m2) if l.startswith('import'));m2.insert(i+1,"import { BONES, CHAINS, BI } from './bones.mjs'; export { BONES, CHAINS, BI };");open('tools/people/mh.mjs','w',encoding='utf8').write('\n'.join(m2))
+a=open('tools/people/anim.mjs',encoding='utf8').read().replace("from './mh.mjs'","from './bones.mjs'");open('tools/people/anim.mjs','w',encoding='utf8').write(a)
+s=open('src/people2.ts',encoding='utf8').read()
+s=s.replace("const MAX = 120,","/** Who walks here: a weighted draw for Rawalpindi or Islamabad; test narrows the choice. */\nexport const pick = (r: () => number, pindi = true, test?: (v: (typeof VARIANTS)[0]) => boolean) => { const w = (v: (typeof VARIANTS)[0]) => test && !test(v) ? 0 : pindi ? v.pindi : v.isb; let q = r() * VARIANTS.reduce((a, v) => a + w(v), 0); for (let i = 0; i < VARIANTS.length; i++) if ((q -= w(VARIANTS[i])) < 0) return i; return 0; };\nconst MAX = 120,")
+open('src/people.ts','w',encoding='utf8').write(s)
+h=open('tools/test/ppl2.html',encoding='utf8').read().replace('/src/people2.ts','/src/people.ts').replace(",'people-new/'","");open('tools/test/ppl.html','w',encoding='utf8').write(h)
+t=open('tools/test/ppl.mjs',encoding='utf8').read().replace("ppl2.html","ppl.html");open('tools/test/ppl.mjs','w',encoding='utf8').write(t)
+s=open('src/actors.ts',encoding='utf8').read()
+a=s.index("export const outfit = ");e=s.index("\n",a)
+s=s[:a]+"export const outfit = (r: () => number, who = '', pindi = true, test?: Parameters<typeof pick>[2]): Look => { const i = who ? VI[who] : pick(r, pindi, test), v = VARIANTS[i], t = some(r, v.tops); return [i, t, v.bots === 'same' ? t : some(r, v.bots)]; };"+s[e:]
+a=s.index("const MEN = [");e=s.index("STAND: ClipId[]",a)
+s=s[:a]+"const man = (r: () => number, pindi = true) => outfit(r, '', pindi, v => v.sex === 'male' && v.outfit !== 'child' && v.outfit !== 'police'), "+s[e:]
+s=s.replace("STAND: ClipId[] = ['talk', 'phone', 'wait', 'look', 'idle']","STAND: ClipId[] = ['talk', 'listen', 'phone', 'text', 'wait', 'look', 'idle']")
+s=s.replace("outfit(R, 'rider')","outfit(R, R() < .55 ? 'rider' : 'rider2')")
+s=s.replace("ph: R() * 6, look: outfit(R), say","ph: R() * 6, look: outfit(R, '', q.z > -1200), say")
+s=s.replace("import { CLIPS, People, VARIANTS, VI, type ClipId }","import { CLIPS, People, VARIANTS, VI, pick, type ClipId }")
+open('src/actors.ts','w',encoding='utf8').write(s)

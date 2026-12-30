@@ -1,0 +1,4 @@
+import re
+s=open('README.md',encoding='utf8').read();s=s.replace("Log: MakeHuman assets (CC0).","Log aur un ki harkatein: Microsoft Rocketbox avatars and animations, Copyright (c) 2020 Microsoft, MIT licence (tools/people/ROCKETBOX-LICENSE.txt).");open('README.md','w',encoding='utf8').write(s)
+s=open('index.html',encoding='utf8').read();print(re.findall(r".{80}MakeHuman.{60}",s));s=re.sub(r"MakeHuman( \(CC0\))?","Microsoft Rocketbox (MIT)",s);open('index.html','w',encoding='utf8').write(s)
+p='tools/people/LICENSE-NOTES.md';s=open(p,encoding='utf8').read();open(p,'w',encoding='utf8').write("# People in the game\nBodies, faces, clothes and motion capture shipped in public/people come from Microsoft Rocketbox (https://github.com/microsoft/Microsoft-Rocketbox), MIT licence, see ROCKETBOX-LICENSE.txt. Built by rb.mjs.\nThe notes below cover the older MakeHuman pipeline (build.mjs), which is no longer shipped.\n\n"+s)
